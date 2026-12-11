@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package texto;
+
+// Servico de aplicacao 2: processamento de texto
+service Texto {
+	rpc Maiusculas (TextoMsg) returns (TextoMsg) {}
+	rpc Inverter (TextoMsg) returns (TextoMsg) {}
+	rpc ContarPalavras (TextoMsg) returns (ContagemMsg) {}
+}
+
+message TextoMsg {
+	string texto = 1;
+}
+
+message ContagemMsg {
+	int32 quantidade = 1;
+}
