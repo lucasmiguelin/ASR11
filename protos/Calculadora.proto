@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package calculadora;
+
+// Servico de aplicacao 1: calculadora remota
+service Calculadora {
+	rpc Somar (NumerosMsg) returns (ResultadoMsg) {}
+	rpc Subtrair (NumerosMsg) returns (ResultadoMsg) {}
+	rpc Multiplicar (NumerosMsg) returns (ResultadoMsg) {}
+	rpc Dividir (NumerosMsg) returns (ResultadoMsg) {}
+}
+
+message NumerosMsg {
+	double a = 1;
+	double b = 2;
+}
+
+message ResultadoMsg {
+	double valor = 1;
+}
